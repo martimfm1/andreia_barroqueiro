@@ -23,7 +23,7 @@ export function BrandLockup({ variant = "header" }: BrandLockupProps) {
           className="brand-lockup__image"
         />
       ) : (
-        <span className="brand-lockup__text" aria-label={business.brand.logoAlt}>
+        <span className="brand-lockup__text">
           <span className="brand-lockup__name">Andreia Barroqueiro</span>
           <span className="brand-lockup__descriptor">
             Cabeleireiro <i aria-hidden="true">&</i> Estética
