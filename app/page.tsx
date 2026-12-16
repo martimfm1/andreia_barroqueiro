@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -16,6 +17,11 @@ import { getLocalBusinessSchema } from "@/lib/seo";
 
 const localBusinessSchema = getLocalBusinessSchema();
 const content = business.homepage;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export const metadata: Metadata = {
+  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
+};
 
 export default function HomePage() {
   return (
@@ -129,7 +135,7 @@ export default function HomePage() {
                   <>
                     <span className="team-card__number">0{index + 1}</span>
                     <span className="team-card__visual-text">
-                      {index === 0 ? "CABELO" : "NAILS & LASHES"}
+                      {member.visualLabel}
                     </span>
                     <span className="team-card__visual-caption">Fotografia oficial a adicionar</span>
                   </>

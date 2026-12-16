@@ -23,7 +23,7 @@ const dmSans = DM_Sans({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } } : {}),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
     default: "Andreia Barroqueiro | Cabeleireiro e Estética em Caldas de São Jorge",
     template: "%s | Andreia Barroqueiro",

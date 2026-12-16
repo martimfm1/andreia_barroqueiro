@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { business } from "@/lib/business";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { alternates: { canonical: "/privacidade" } } : {}),
   title: "Política de Privacidade",
   description: "Informação sobre privacidade e tratamento de dados no website de Andreia Barroqueiro.",
 };

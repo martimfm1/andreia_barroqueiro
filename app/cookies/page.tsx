@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { alternates: { canonical: "/cookies" } } : {}),
   title: "Política de Cookies",
   description: "Informação sobre cookies utilizados no website de Andreia Barroqueiro.",
 };

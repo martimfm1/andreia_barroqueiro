@@ -25,6 +25,7 @@ export type TeamMember = {
   visible: boolean;
   photoSrc: string | null;
   photoAlt: string;
+  visualLabel: string;
 };
 
 export type GalleryItem = {
@@ -151,6 +152,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Andreia Barroqueiro",
+      visualLabel: "CABELO",
     },
     {
       name: "Denise Oliveira",
@@ -161,6 +163,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Denise Oliveira",
+      visualLabel: "NAILS & LASHES",
     },
   ] satisfies TeamMember[],
   serviceGroups: [
