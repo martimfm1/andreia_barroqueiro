@@ -51,7 +51,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero-art" aria-label="Composição gráfica da identidade do salão">
+        <div className="hero-art" role="img" aria-label="Composição gráfica da identidade do salão">
           <div className="hero-art__frame">
             <div className="hero-art__wash" />
             <div className="hero-art__content">
