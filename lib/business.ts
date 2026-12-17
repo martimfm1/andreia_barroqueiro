@@ -52,7 +52,7 @@ export const business = {
   phoneHref: "tel:+351915007542",
   whatsappNumber: "351915007542",
   whatsappMessage:
-    "Olá! Gostaria de saber mais informações e consultar a disponibilidade para uma marcação no Andreia Barroqueiro Cabeleireiro e Estética.",
+    "Olá! Gostava de fazer uma marcação. Têm disponibilidade? Obrigada!",
   address: {
     street: "Rua Domingos Oliveira Santos, 85",
     postalCode: "4505-682",
@@ -262,6 +262,6 @@ export function getWhatsAppUrl(message: string = business.generalMessage) {
 }
 
 export function getServiceMessage(serviceTitle: string) {
-  return "Olá! Gostaria de obter mais informações sobre " + serviceTitle +
-    " no Andreia Barroqueiro Cabeleireiro e Estética e consultar a disponibilidade.";
+  return "Olá! Gostava de saber mais sobre " + serviceTitle +
+    " e saber se têm disponibilidade. Obrigada!";
 }

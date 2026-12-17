@@ -830,3 +830,88 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
 .brand-monogram { display:block; width:112px; height:112px; margin:18px 0 0; color:var(--brand-ink); }
 .brand-monogram text { font-family:var(--display); font-size:58px; fill:currentColor; }
 .brand-monogram .monogram-b { fill:var(--brand-gold-deep); }
+
+
+/* Motion system — short, purposeful and fully interruptible. */
+:root {
+  --motion-quick: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --ease-out-brand: cubic-bezier(.2, .75, .25, 1);
+}
+@keyframes brand-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes brand-art-enter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.hero__eyebrow,
+.hero h1,
+.hero__description,
+.hero__actions,
+.hero__footnote {
+  animation: brand-fade-up 620ms var(--ease-out-brand) both;
+}
+.hero h1 { animation-delay: 70ms; }
+.hero__description { animation-delay: 130ms; }
+.hero__actions { animation-delay: 190ms; }
+.hero__footnote { animation-delay: 250ms; }
+.hero-art { animation: brand-art-enter 760ms var(--ease-out-brand) 100ms both; }
+
+.button, .text-link, .desktop-nav a, .team-card__instagram,
+.gallery-filter, .menu-toggle, .whatsapp-float {
+  transition-timing-function: var(--ease-out-brand);
+}
+.button:active, .menu-toggle:active, .gallery-filter:active {
+  transform: translateY(0) scale(.98);
+}
+.service-card, .team-card, .contact-card, .gallery-placeholder {
+  transition:
+    transform var(--motion-base) var(--ease-out-brand),
+    border-color var(--motion-base) var(--ease-out-brand),
+    box-shadow var(--motion-base) var(--ease-out-brand);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover, .team-card:hover, .contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(36, 33, 29, .065);
+  }
+  .gallery-placeholder:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(36, 33, 29, .08);
+  }
+  .team-card__photo { transition: transform 650ms var(--ease-out-brand); }
+  .team-card:hover .team-card__photo { transform: scale(1.035); }
+}
+
+/* Scroll-triggered reveals are progressive enhancement; content stays visible by default. */
+@supports (animation-timeline: view()) {
+  .intro-section__content,
+  .section-topline,
+  .service-card,
+  .team-card,
+  .gallery-grid > *,
+  .experience-section__frame,
+  .contact-card,
+  .closing-section__inner {
+    animation: brand-fade-up both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
+    animation-duration: 1ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .service-card:hover, .team-card:hover, .contact-card:hover,
+  .gallery-placeholder:hover, .button:hover, .whatsapp-float:hover {
+    transform: none;
+  }
+}
