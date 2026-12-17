@@ -27,10 +27,11 @@ Copiar .env.example para .env.local e definir NEXT_PUBLIC_SITE_URL com o domíni
 - Os serviços individuais só aparecem quando o catálogo e os respetivos itens estiverem confirmados.
 
 ## Assets de marca e fotografia
-O repositório inicial não continha o ficheiro binário do logótipo nem fotografias reais do salão ou dos trabalhos. Por isso, o website não fabrica um símbolo AB nem apresenta fotografias de stock como portefólio.
+O logótipo oficial está integrado em `public/brand/IMG_2678.png`. A galeria utiliza fotografias reais adicionadas a `public/images/`; não são usadas imagens de stock nem retratos fictícios.
 
 - Colocar o logótipo oficial em public/brand/ e configurar logoSrc em lib/business.ts.
-- Adicionar fotografias autorizadas em public/images/ e configurar photoSrc ou imageSrc em lib/business.ts.
+- As fotografias de cabelo, unhas e pestanas atualmente publicadas estão associadas em `business.gallery` dentro de `lib/business.ts`.
+- Adicionar novos retratos apenas quando forem fornecidos e autorizados, configurando `photoSrc` na equipa.
 - Não publicar os horários enquanto openingHours.confirmed for false.
 
 ## Privacidade
