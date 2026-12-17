@@ -57,7 +57,7 @@ export default function HomePage() {
             <div className="hero-art__wash" />
             <div className="hero-art__content">
               <span className="hero-art__top">{content.hero.artTop}</span>
-              <span className="hero-art__ornament" aria-hidden="true">✳</span>
+              <span className="hero-art__brush" aria-hidden="true" />
               <p>{content.hero.artPhrase}</p>
               <span className="hero-art__bottom">{content.hero.artBottom}</span>
             </div>
