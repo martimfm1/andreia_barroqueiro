@@ -94,7 +94,7 @@ export function SiteHeader() {
               <div className="full-nav__monogram" aria-hidden="true">AB</div>
               <span className="full-nav__aside-kicker">UM MOMENTO SÓ TEU</span>
               <p>Há espaço para cuidar de ti.</p>
-              <WhatsAppLink className="full-nav__booking" onClick={closeMenu}>
+              <WhatsAppLink className="full-nav__booking" onClick={closeMenu} showArrow={false}>
                 Marcar uma visita <ArrowDownRight size={18} strokeWidth={1.5} />
               </WhatsAppLink>
               <div className="full-nav__aside-bottom">
