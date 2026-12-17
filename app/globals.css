@@ -943,7 +943,7 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
   pointer-events: none;
 }
 .full-nav__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.16); }
-.full-nav__top .brand-lockup { filter: grayscale(1) brightness(0) invert(1); }
+.full-nav__top .brand-lockup { color: #fffefa; }
 .full-nav__top-note, .full-nav__footer, .full-nav__aside-kicker { color: rgba(255,255,255,.48); font-size: 8px; font-weight: 600; letter-spacing: .19em; }
 .full-nav__close {
   display: inline-flex; min-height: 42px; align-items: center; gap: 12px; padding: 0 13px;
