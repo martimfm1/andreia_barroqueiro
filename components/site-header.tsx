@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Instagram, Menu, X } from "lucide-react";
 import { BrandLockup } from "@/components/brand-lockup";
 import { business } from "@/lib/business";
@@ -18,6 +18,8 @@ const navigation = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 18);
@@ -30,13 +32,31 @@ export function SiteHeader() {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    menuCloseRef.current?.focus();
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = document.getElementById("fullscreen-navigation");
+      const focusable = dialog?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
+      menuToggleRef.current?.focus();
     };
   }, [menuOpen]);
 
@@ -52,6 +72,7 @@ export function SiteHeader() {
         <div className="site-header__actions">
           <WhatsAppLink className="button button--dark header-cta">Marcar agora</WhatsAppLink>
           <button
+            ref={menuToggleRef}
             className={"menu-toggle" + (menuOpen ? " menu-toggle--open" : "")}
             type="button"
             aria-label={menuOpen ? "Fechar navegação" : "Abrir navegação"}
@@ -71,7 +92,7 @@ export function SiteHeader() {
           <div className="full-nav__top">
             <BrandLockup />
             <span className="full-nav__top-note">CABELEIREIRO & ESTÉTICA · CALDAS DE SÃO JORGE</span>
-            <button className="full-nav__close" type="button" onClick={closeMenu} aria-label="Fechar menu">
+            <button ref={menuCloseRef} className="full-nav__close" type="button" onClick={closeMenu} aria-label="Fechar menu">
               <span>Fechar</span><X size={20} strokeWidth={1.5} />
             </button>
           </div>
@@ -94,7 +115,7 @@ export function SiteHeader() {
               <div className="full-nav__monogram" aria-hidden="true">AB</div>
               <span className="full-nav__aside-kicker">UM MOMENTO SÓ TEU</span>
               <p>Há espaço para cuidar de ti.</p>
-              <WhatsAppLink className="full-nav__booking" onClick={closeMenu}>
+              <WhatsAppLink className="full-nav__booking" onClick={closeMenu} showArrow={false}>
                 Marcar uma visita <ArrowDownRight size={18} strokeWidth={1.5} />
               </WhatsAppLink>
               <div className="full-nav__aside-bottom">

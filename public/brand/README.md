@@ -1,9 +1,9 @@
 # Logótipo oficial
 
-O ficheiro oficial está guardado em `logo.jpeg`. É a imagem original enviada para o repositório, mantida sem recorte, recoloração ou alteração das proporções.
+O logótipo oficial atualmente utilizado no website é `IMG_2678.png`, em `/public/brand/IMG_2678.png`.
 
-O formato JPEG foi mantido intencionalmente. Não renomear para `.png` sem conversão real do ficheiro.
+A aplicação referencia o ficheiro através de `business.brand.logoSrc` em `lib/business.ts`. O componente `BrandLockup` apresenta-o no cabeçalho e rodapé, a homepage utiliza-o no hero e os metadados do website usam o mesmo recurso.
 
-A aplicação usa `/brand/logo.jpeg` através de `business.brand.logoSrc` em `lib/business.ts`. O componente `BrandLockup` apresenta o original no header e footer e a homepage usa-o também no hero.
+O ficheiro é servido no formato PNG e deve manter as proporções originais. Não recortar, recolorir ou redesenhar o logótipo.
 
 O componente `BrandMonogram` é apenas um elemento decorativo secundário inspirado no monograma AB. Nunca substitui o logótipo oficial.

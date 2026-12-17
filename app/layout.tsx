@@ -60,8 +60,8 @@ export const metadata: Metadata = {
     images: ["/twitter-image"],
   },
   icons: {
-    icon: [{ url: "/brand/logo.jpeg", type: "image/jpeg" }],
-    apple: [{ url: "/brand/logo.jpeg", type: "image/jpeg" }],
+    icon: [{ url: "/brand/IMG_2678.png", type: "image/png" }],
+    apple: [{ url: "/brand/IMG_2678.png", type: "image/png" }],
   },
   robots: {
     index: true,

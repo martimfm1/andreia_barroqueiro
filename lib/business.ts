@@ -76,7 +76,7 @@ export const business = {
     },
   },
   brand: {
-    logoSrc: "/brand/logo.jpeg" as string | null,
+    logoSrc: "/brand/IMG_2678.png" as string | null,
     logoAlt: "Logótipo oficial Andreia Barroqueiro — Cabeleireiro e Estética",
   },
   homepage: {
