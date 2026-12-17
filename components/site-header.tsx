@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Instagram, Menu, X } from "lucide-react";
 import { BrandLockup } from "@/components/brand-lockup";
+import { business } from "@/lib/business";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 
 const navigation = [
@@ -97,7 +98,7 @@ export function SiteHeader() {
                 Marcar uma visita <ArrowDownRight size={18} strokeWidth={1.5} />
               </WhatsAppLink>
               <div className="full-nav__aside-bottom">
-                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={closeMenu}>
+                <a href={business.socials.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={closeMenu}>
                   <Instagram size={17} strokeWidth={1.5} /> Instagram
                 </a>
                 <span>CALDAS DE SÃO JORGE · PORTUGAL</span>
