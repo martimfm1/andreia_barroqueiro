@@ -17,8 +17,8 @@ export function BrandLockup({ variant = "header" }: BrandLockupProps) {
         <Image
           src={business.brand.logoSrc}
           alt={business.brand.logoAlt}
-          width={360}
-          height={150}
+          width={500}
+          height={500}
           priority={variant === "header"}
           className="brand-lockup__image"
         />
