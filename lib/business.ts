@@ -76,10 +76,8 @@ export const business = {
     },
   },
   brand: {
-    // O logótipo original ainda não foi disponibilizado no repositório.
-    // Definir o caminho após adicionar o ficheiro oficial a public/brand/.
-    logoSrc: null as string | null,
-    logoAlt: "Andreia Barroqueiro — Cabeleireiro e Estética",
+    logoSrc: "/brand/logo.jpeg" as string | null,
+    logoAlt: "Logótipo oficial Andreia Barroqueiro — Cabeleireiro e Estética",
   },
   homepage: {
     hero: {
