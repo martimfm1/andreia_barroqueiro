@@ -1,13 +1,9 @@
 # Logótipo oficial
 
-O repositório ainda não contém o ficheiro original do logótipo fornecido como referência. Não foi criado um substituto tipográfico nem redesenhado o monograma AB ou a assinatura manuscrita.
+O ficheiro oficial está guardado em `logo.jpeg`. É a imagem original enviada para o repositório, mantida sem recorte, recoloração ou alteração das proporções.
 
-Quando o original for disponibilizado, adicioná-lo a esta pasta com o nome `logo.png` (ou conservar a extensão e formato originais). O componente `BrandLockup` já está preparado para apresentar o asset sem modificar a arte.
+O formato JPEG foi mantido intencionalmente. Não renomear para `.png` sem conversão real do ficheiro.
 
-Depois, definir `business.brand.logoSrc` em `lib/business.ts`, por exemplo:
+A aplicação usa `/brand/logo.jpeg` através de `business.brand.logoSrc` em `lib/business.ts`. O componente `BrandLockup` apresenta o original no header e footer e a homepage usa-o também no hero.
 
-```ts
-logoSrc: "/brand/logo.png",
-```
-
-Não converter, recortar, recolorir, redesenhar ou alterar as proporções do original sem autorização. Se o ficheiro oficial for SVG, conservar o SVG original.
+O componente `BrandMonogram` é apenas um elemento decorativo secundário inspirado no monograma AB. Nunca substitui o logótipo oficial.
