@@ -2,14 +2,14 @@
 
 :root {
   color-scheme: light;
-  --gold: #E3C26A;
-  --gold-highlight: #A971F2;
-  --gold-soft: #CFB980;
-  --gold-dark: #574A28;
-  --background: #FFFBFA;
+  --gold: #D7B34B;
+  --gold-highlight: #A77D2B;
+  --gold-soft: #EBD58B;
+  --gold-dark: #4B3A1D;
+  --background: #FFFEFC;
   --white: #FFFFFF;
-  --ink: #24211D;
-  --muted: #766F65;
+  --ink: #1D1A15;
+  --muted: #70685B;
   --line: rgba(87, 74, 40, 0.18);
   --line-strong: rgba(87, 74, 40, 0.34);
   --display: var(--font-cormorant), Georgia, serif;
@@ -95,7 +95,7 @@ button { font: inherit; }
 }
 .brand-lockup__name { font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -.035em; }
 .brand-lockup__descriptor { margin-top: 4px; font-size: 7px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.brand-lockup__descriptor i { color: #a8791d; font-style: normal; }
+.brand-lockup__descriptor i { color: #A77D2B; font-style: normal; }
 .brand-lockup__image { display: block; width: auto; max-width: 220px; height: 56px; object-fit: contain; object-position: left center; }
 .brand-lockup--footer .brand-lockup__name { font-size: 25px; }
 .brand-lockup--footer .brand-lockup__text { color: var(--white); }
@@ -171,7 +171,7 @@ button { font: inherit; }
   border: 1px solid rgba(87,74,40,.28); text-align: center;
 }
 .hero-art__top, .hero-art__bottom { color: var(--gold-dark); font-size: 8px; font-weight: 600; letter-spacing: .22em; }
-.hero-art__ornament { margin-top: 40px; color: #b28a37; font-family: var(--display); font-size: 82px; line-height: 1; }
+.hero-art__ornament { margin-top: 40px; color: #A77D2B; font-family: var(--display); font-size: 82px; line-height: 1; }
 .hero-art__content p { max-width: 250px; margin: 10px 0 36px; font-family: var(--display); font-size: clamp(31px,3.8vw,46px); font-style: italic; line-height: 1.02; }
 .hero-art__side-note { position: absolute; top: 50%; right: -3px; z-index: 2; transform: translate(50%,-50%) rotate(90deg); color: var(--gold-dark); font-size: 8px; font-weight: 600; letter-spacing: .22em; }
 .hero-art__caption { display: flex; justify-content: space-between; padding-top: 13px; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
@@ -638,14 +638,14 @@ button { font: inherit; }
 
 /* Andreia Barroqueiro — official identity system */
 :root {
-  --brand-primary: #E3C26A;
-  --brand-highlight: #A971F2;
-  --brand-light: #CFB980;
-  --brand-dark: #574A28;
-  --brand-paper: #FFFBFA;
+  --brand-primary: #D7B34B;
+  --brand-highlight: #A77D2B;
+  --brand-light: #EBD58B;
+  --brand-dark: #4B3A1D;
+  --brand-paper: #FFFEFC;
   --brand-white: #FFFFFF;
-  --brand-ink: #24211D;
-  --brand-muted: #766F65;
+  --brand-ink: #1D1A15;
+  --brand-muted: #70685B;
   --brand-line: color-mix(in srgb, var(--brand-dark) 19%, transparent);
   --brand-line-strong: color-mix(in srgb, var(--brand-dark) 36%, transparent);
   --gold: var(--brand-primary);
@@ -693,7 +693,7 @@ html, body { background: var(--brand-paper); color: var(--brand-ink); }
 .button--dark:hover { background: #40371e; }
 .button--outline { border-color: var(--brand-line-strong); }
 .button--outline:hover { border-color: var(--brand-dark); background: rgba(227,194,106,.13); }
-.button--light { background: var(--brand-primary); color: #24211D; }
+.button--light { background: var(--brand-primary); color: #1D1A15; }
 .text-link { color: var(--brand-dark); }
 .text-link:hover { color: #8c671c; }
 
@@ -813,3 +813,16 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .hero-art__brush { transform: none; }
 }
+
+/* Official logo palette: visually derived from the original gold brush and black lettering. */
+:root { --brand-gold:#D7B34B; --brand-gold-light:#EBD58B; --brand-gold-deep:#A77D2B; --brand-ink:#1D1A15; --brand-paper:#FFFEFC; --brand-muted:#70685B; --brand-line:rgba(29,26,21,.2); --brand-highlight:#A77D2B; }
+.brand-lockup { min-width:76px; min-height:76px; }
+.brand-lockup__image { width:76px; height:76px; max-width:76px; object-fit:contain; object-position:center; }
+.brand-lockup--footer { padding:5px; background:var(--brand-paper); }
+.hero-art__frame { background:linear-gradient(145deg,rgba(235,213,139,.24),transparent 58%),#fffdf7; }
+.hero-art__content { width:84%; min-height:0; padding:18px; border-color:rgba(29,26,21,.28); }
+.hero-art__logo { display:block; width:min(100%,350px); height:auto; object-fit:contain; mix-blend-mode:multiply; }
+.hero-art__monogram { display:block; width:76px; height:76px; margin:14px auto 4px; color:var(--brand-ink); }
+.hero-art__monogram text { font-family:var(--display); font-size:58px; fill:currentColor; }
+.hero-art__monogram .monogram-b { fill:var(--brand-gold-deep); }
+@media(max-width:620px){.brand-lockup,.brand-lockup__image{min-width:62px;width:62px;height:62px;max-width:62px}.hero-art__content{width:86%;padding:12px}.hero-art__logo{width:min(100%,280px)}.hero-art__monogram{width:62px;height:62px}}
