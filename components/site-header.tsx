@@ -31,7 +31,6 @@ export function SiteHeader() {
   useEffect(() => {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
     menuCloseRef.current?.focus();
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -57,7 +56,7 @@ export function SiteHeader() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
-      previouslyFocused?.focus();
+      menuToggleRef.current?.focus();
     };
   }, [menuOpen]);
 
