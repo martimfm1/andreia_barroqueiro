@@ -818,7 +818,7 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
 :root { --brand-gold:#D7B34B; --brand-gold-light:#EBD58B; --brand-gold-deep:#A77D2B; --brand-ink:#1D1A15; --brand-paper:#FFFEFC; --brand-muted:#70685B; --brand-line:rgba(29,26,21,.2); --brand-highlight:#A77D2B; }
 .brand-lockup { min-width:76px; min-height:76px; }
 .brand-lockup__image { width:76px; height:76px; max-width:76px; object-fit:contain; object-position:center; }
-.brand-lockup--footer { padding:5px; background:var(--brand-paper); }
+.brand-lockup--footer { padding:0; background:transparent; }
 .hero-art__frame { background:linear-gradient(145deg,rgba(235,213,139,.24),transparent 58%),#fffdf7; }
 .hero-art__content { width:84%; min-height:0; padding:18px; border-color:rgba(29,26,21,.28); }
 .hero-art__logo { display:block; width:min(100%,350px); height:auto; object-fit:contain; mix-blend-mode:multiply; }
