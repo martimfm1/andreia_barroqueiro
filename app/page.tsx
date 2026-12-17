@@ -112,7 +112,6 @@ export default function HomePage() {
             <ServiceCard group={group} key={group.id} />
           ))}
         </div>
-        <p className="section-footnote">{content.services.note}</p>
       </section>
 
       <section className="team-section section-shell section-shell--wide" id="equipa">
@@ -178,7 +177,6 @@ export default function HomePage() {
           <span className="section-side-note">GALERIA</span>
         </div>
         <Gallery items={business.gallery} />
-        <p className="section-footnote">{content.gallery.note}</p>
       </section>
 
       <section className="experience-section section-shell">
