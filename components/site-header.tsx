@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Instagram, Menu, X } from "lucide-react";
 import { BrandLockup } from "@/components/brand-lockup";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 
 const navigation = [
-  { href: "#inicio", label: "Início" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#equipa", label: "Equipa" },
-  { href: "#galeria", label: "Galeria" },
-  { href: "#contactos", label: "Contactos" },
+  { href: "#inicio", label: "Início", detail: "O espaço" },
+  { href: "#introducao", label: "Filosofia", detail: "A nossa essência" },
+  { href: "#servicos", label: "Serviços", detail: "Cabelo & estética" },
+  { href: "#equipa", label: "Equipa", detail: "Quem cuida de ti" },
+  { href: "#galeria", label: "Galeria", detail: "Um olhar mais próximo" },
+  { href: "#contactos", label: "Contactos", detail: "Estamos por aqui" },
 ];
 
 export function SiteHeader() {
@@ -26,11 +27,16 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
@@ -40,35 +46,68 @@ export function SiteHeader() {
       <div className="site-header__inner">
         <BrandLockup />
         <nav className="desktop-nav" aria-label="Navegação principal">
-          {navigation.map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
-          ))}
+          {navigation.slice(0, 5).map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         </nav>
         <div className="site-header__actions">
-          <WhatsAppLink className="button button--dark header-cta">
-            Marcar agora
-          </WhatsAppLink>
+          <WhatsAppLink className="button button--dark header-cta">Marcar agora</WhatsAppLink>
           <button
-            className="menu-toggle"
+            className={"menu-toggle" + (menuOpen ? " menu-toggle--open" : "")}
             type="button"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={menuOpen ? "Fechar navegação" : "Abrir navegação"}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="fullscreen-navigation"
             onClick={() => setMenuOpen((current) => !current)}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <span className="menu-toggle__label">{menuOpen ? "Fechar" : "Menu"}</span>
+            {menuOpen ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
           </button>
         </div>
       </div>
+
       {menuOpen ? (
-        <nav className="mobile-nav" id="mobile-navigation" aria-label="Navegação mobile">
-          {navigation.map((item) => (
-            <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
-          ))}
-          <WhatsAppLink className="button button--dark mobile-nav__cta" onClick={closeMenu}>
-            Marcar agora
-          </WhatsAppLink>
-        </nav>
+        <div className="full-nav" id="fullscreen-navigation" role="dialog" aria-modal="true" aria-label="Navegação do website">
+          <div className="full-nav__grain" aria-hidden="true" />
+          <div className="full-nav__top">
+            <BrandLockup />
+            <span className="full-nav__top-note">CABELEIREIRO & ESTÉTICA · CALDAS DE SÃO JORGE</span>
+            <button className="full-nav__close" type="button" onClick={closeMenu} aria-label="Fechar menu">
+              <span>Fechar</span><X size={20} strokeWidth={1.5} />
+            </button>
+          </div>
+          <div className="full-nav__layout">
+            <div className="full-nav__main">
+              <span className="full-nav__eyebrow"><i /> EXPLORA O NOSSO ESPAÇO</span>
+              <nav className="full-nav__links" aria-label="Navegação principal">
+                {navigation.map((item, index) => (
+                  <a className="full-nav__link" href={item.href} key={item.href} onClick={closeMenu}
+                    style={{ "--nav-index": index } as React.CSSProperties}>
+                    <span className="full-nav__number">0{index + 1}</span>
+                    <span className="full-nav__link-label">{item.label}</span>
+                    <span className="full-nav__detail">{item.detail}</span>
+                    <ArrowUpRight className="full-nav__arrow" size={22} strokeWidth={1.3} />
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <aside className="full-nav__aside">
+              <div className="full-nav__monogram" aria-hidden="true">AB</div>
+              <span className="full-nav__aside-kicker">UM MOMENTO SÓ TEU</span>
+              <p>Há espaço para cuidar de ti.</p>
+              <WhatsAppLink className="full-nav__booking" onClick={closeMenu}>
+                Marcar uma visita <ArrowDownRight size={18} strokeWidth={1.5} />
+              </WhatsAppLink>
+              <div className="full-nav__aside-bottom">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={closeMenu}>
+                  <Instagram size={17} strokeWidth={1.5} /> Instagram
+                </a>
+                <span>CALDAS DE SÃO JORGE · PORTUGAL</span>
+              </div>
+            </aside>
+          </div>
+          <div className="full-nav__footer">
+            <span>ANDREIA BARROQUEIRO</span><span>BELEZA COM INTENÇÃO</span><span>© {new Date().getFullYear()}</span>
+          </div>
+        </div>
       ) : null}
     </header>
   );
