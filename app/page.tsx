@@ -185,7 +185,7 @@ export default function HomePage() {
             <span className="eyebrow"><span aria-hidden="true" /> {content.experience.eyebrow}</span>
             <h2>{content.experience.titleStart} <em>{content.experience.titleEmphasis}</em> {content.experience.titleEnd}</h2>
             <p>{content.experience.description}</p>
-            <WhatsAppLink className="text-link">
+            <WhatsAppLink className="text-link" showArrow={false}>
               {content.experience.link} <ArrowUpRight size={17} aria-hidden="true" />
             </WhatsAppLink>
           </div>
@@ -230,7 +230,7 @@ export default function HomePage() {
             <Phone size={22} strokeWidth={1.4} aria-hidden="true" />
             <h3>{content.contact.phoneTitle}</h3>
             <a href={business.phoneHref} className="contact-card__phone">{business.phoneDisplay}</a>
-            <WhatsAppLink className="text-link">
+            <WhatsAppLink className="text-link" showArrow={false}>
               Enviar mensagem <ArrowUpRight size={16} aria-hidden="true" />
             </WhatsAppLink>
           </div>
