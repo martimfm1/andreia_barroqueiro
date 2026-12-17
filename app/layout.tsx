@@ -21,35 +21,59 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteName = "Andreia Barroqueiro — Cabeleireiro e Estética";
+const defaultDescription =
+  "Cabeleireiro e estética em Caldas de São Jorge, Santa Maria da Feira. Conhece os serviços de cabelo, unhas e pestanas de Andreia Barroqueiro e contacta para marcações.";
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "Andreia Barroqueiro | Cabeleireiro e Estética em Caldas de São Jorge",
+    default: "Cabeleireiro e Estética em Caldas de São Jorge | Andreia Barroqueiro",
     template: "%s | Andreia Barroqueiro",
   },
-  description:
-    "Descobre o Andreia Barroqueiro Cabeleireiro e Estética em Caldas de São Jorge. Cuidado de cabelo, unhas e pestanas. Contacta-nos para informações e marcações.",
-  applicationName: "Andreia Barroqueiro — Cabeleireiro e Estética",
-  keywords: [
-    "cabeleireiro Caldas de São Jorge",
-    "salão de beleza Caldas de São Jorge",
-    "cabeleireiro e estética Santa Maria da Feira",
-    "unhas e pestanas Caldas de São Jorge",
-  ],
+  description: defaultDescription,
+  applicationName: siteName,
+  category: "beauty",
+  alternates: {
+    ...(siteUrl ? { canonical: "/" } : {}),
+  },
   openGraph: {
     type: "website",
     locale: "pt_PT",
-    siteName: "Andreia Barroqueiro — Cabeleireiro e Estética",
-    title: "Andreia Barroqueiro | Cabeleireiro e Estética",
-    description: "Um espaço dedicado à beleza, ao cuidado e à atenção aos detalhes em Caldas de São Jorge.",
+    siteName,
+    title: "Cabeleireiro e Estética em Caldas de São Jorge | Andreia Barroqueiro",
+    description: defaultDescription,
+    url: siteUrl || undefined,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Andreia Barroqueiro — Cabeleireiro e Estética em Caldas de São Jorge",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: "Andreia Barroqueiro | Cabeleireiro e Estética",
-    description: "Um espaço dedicado à beleza, ao cuidado e à atenção aos detalhes em Caldas de São Jorge.",
+    card: "summary_large_image",
+    title: "Cabeleireiro e Estética em Caldas de São Jorge | Andreia Barroqueiro",
+    description: defaultDescription,
+    images: ["/twitter-image"],
   },
-  robots: { index: true, follow: true },
+  icons: {
+    icon: [{ url: "/brand/logo.jpeg", type: "image/jpeg" }],
+    apple: [{ url: "/brand/logo.jpeg", type: "image/jpeg" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
