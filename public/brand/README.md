@@ -1,9 +1,13 @@
-# Identidade oficial
+# Logótipo oficial
 
-O repositório inicial não continha o ficheiro original do logótipo.
+O repositório ainda não contém o ficheiro original do logótipo fornecido como referência. Não foi criado um substituto tipográfico nem redesenhado o monograma AB ou a assinatura manuscrita.
 
-Quando for disponibilizado, adicionar aqui o asset oficial sem reconstruir o monograma ou a assinatura com fontes genéricas. Formatos recomendados: SVG original ou PNG transparente de alta resolução.
+Quando o original for disponibilizado, adicioná-lo a esta pasta com o nome `logo.png` (ou conservar a extensão e formato originais). O componente `BrandLockup` já está preparado para apresentar o asset sem modificar a arte.
 
-Depois, definir logoSrc em lib/business.ts com o caminho público correspondente, por exemplo /brand/andreia-barroqueiro.svg.
+Depois, definir `business.brand.logoSrc` em `lib/business.ts`, por exemplo:
 
-Não substituir o ficheiro original por uma versão redesenhada sem autorização.
+```ts
+logoSrc: "/brand/logo.png",
+```
+
+Não converter, recortar, recolorir, redesenhar ou alterar as proporções do original sem autorização. Se o ficheiro oficial for SVG, conservar o SVG original.
