@@ -2,7 +2,7 @@
 
 ## Direção de marca
 
-O sistema digital parte do logótipo oficial: monograma AB, assinatura manuscrita Andreia, apelido BARROQUEIRO, pincelada dourada, moldura retangular preta e descriptor do salão. O website não redesenha nem substitui estes elementos. O ficheiro original está integrado em `public/brand/logo.jpeg` e é usado no header, footer e hero sem alterar a arte.
+O sistema digital parte do logótipo oficial: monograma AB, assinatura manuscrita Andreia, apelido BARROQUEIRO, pincelada dourada, moldura retangular preta e descriptor do salão. O website não redesenha nem substitui estes elementos. O ficheiro original está integrado em `public/brand/IMG_2678.png` e é usado no header, footer, hero e metadados sem alterar a arte.
 
 ## Paleta oficial
 
@@ -38,7 +38,7 @@ A paleta foi ajustada por inspeção visual da imagem original: dourado médio a
 
 ## Fotografia e autenticidade
 
-Não usar stock como portefólio do salão nem apresentar imagens geradas como trabalhos reais. Até existirem fotografias autorizadas, manter placeholders explicitamente identificados. A fotografia hero real deve ser fornecida pelo negócio.
+A galeria utiliza fotografias reais adicionadas em `public/images/`: `cabelo.jpg`, `unhas.jpg` e `sobrancelhas.jpg`. As imagens estão associadas às categorias de cabeleireiro, unhas e pestanas, com recorte vertical consistente e lightbox. Não usar stock nem apresentar imagens geradas como trabalhos reais. Os cartões da equipa mantêm placeholders até existirem retratos individuais autorizados; não reutilizar fotografias de trabalhos como retratos das profissionais.
 
 ## Componentes e interação
 
@@ -64,6 +64,6 @@ Não usar stock como portefólio do salão nem apresentar imagens geradas como t
 - Serviços de cabeleireiro comunicados: corte feminino, coloração, brushing, secagem, tranças e penteados.
 - O horário continua por validar e não deve ser publicado como confirmado.
 
-## Asset oficial pendente
+## Asset oficial
 
-O repositório não contém o ficheiro original do logótipo. Não foi redesenhado nem substituído. Quando recebido, guardar o original em `public/brand/logo.png` (ou manter a extensão/formato original) e configurar `business.brand.logoSrc` em `lib/business.ts`. Não alterar proporções, letras, assinatura ou textura.
+O logótipo oficial é `public/brand/IMG_2678.png`, referenciado por `business.brand.logoSrc` em `lib/business.ts`. Não alterar proporções, letras, assinatura ou textura.

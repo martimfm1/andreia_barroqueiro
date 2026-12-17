@@ -19,6 +19,6 @@ Usar nomes em minúsculas, sem espaços nem acentos, separados por hífen. Prefe
 ### Partilha e SEO
 - `andreia-barroqueiro-og.webp` — imagem horizontal para pré-visualizações ao partilhar o website (1200 × 630 px).
 
-Depois de adicionar as fotografias, atualizar `photoSrc` e `imageSrc` em `lib/business.ts` com caminhos como `/images/andreia-barroqueiro-retrato.webp`.
+As fotografias atualmente integradas são `cabelo.jpg`, `unhas.jpg` e `sobrancelhas.jpg`, associadas aos itens da galeria em `business.gallery` dentro de `lib/business.ts`. Para novos retratos da equipa, atualizar `photoSrc` com caminhos como `/images/andreia-barroqueiro-retrato.webp` e `/images/denise-oliveira-retrato.webp`.
 
-Os placeholders da homepage estão identificados e não representam trabalhos executados. Não utilizar imagens de stock como se fossem portefólio do salão.
+Os placeholders da equipa continuam identificados e não representam retratos reais. Não utilizar imagens de stock como se fossem portefólio do salão.

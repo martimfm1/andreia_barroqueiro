@@ -234,7 +234,7 @@ button { font: inherit; }
 
 /* Gallery */
 .gallery-section { padding-top: 110px; padding-bottom: 115px; border-top: 1px solid var(--line); }
-.gallery-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .gallery-placeholder {
   position: relative; display: grid; min-height: 265px; place-items: center; overflow: hidden;
   border: 1px solid var(--line);
@@ -1020,4 +1020,11 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .full-nav, .full-nav__link { animation: none !important; opacity: 1; }
   .full-nav__link, .full-nav__booking, .full-nav__close, .menu-toggle { transition: none !important; }
+}
+
+
+/* Real portfolio photography: preserve portrait framing across desktop and mobile. */
+.gallery-photo { min-height: 0; aspect-ratio: 4 / 5; }
+@media (max-width: 620px) {
+  .gallery-photo { min-height: 0; aspect-ratio: 4 / 5; }
 }
