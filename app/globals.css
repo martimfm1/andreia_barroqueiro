@@ -590,3 +590,47 @@ button { font: inherit; }
   .gallery-lightbox__next { right: 10px; }
   .gallery-lightbox__close { top: 13px; right: 14px; }
 }
+
+/* UX principles: deliberate motion, clear feedback and comfortable targets */
+:root {
+  --motion-instant: 100ms;
+  --motion-fast: 160ms;
+  --motion-standard: 220ms;
+  --motion-emphasis: 300ms;
+  --motion-large: 380ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(.2, .8, .2, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --surface-glass: oklch(99% .012 85 / .88);
+  --surface-raised: oklch(99% .012 85);
+  --border-subtle: oklch(48% .055 83 / .18);
+  --border-strong: oklch(48% .055 83 / .34);
+}
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])) { touch-action: manipulation; }
+:where(button, a, input, select, textarea) { accent-color: var(--gold-dark); }
+.button, .menu-toggle, .gallery-filter, .gallery-photo, .gallery-lightbox__close, .gallery-lightbox__previous, .gallery-lightbox__next, .whatsapp-float { -webkit-tap-highlight-color: transparent; }
+.button:active, .menu-toggle:active, .gallery-filter:active, .gallery-lightbox__close:active, .gallery-lightbox__previous:active, .gallery-lightbox__next:active { transform: scale(.98); }
+.button:focus-visible, .menu-toggle:focus-visible, .gallery-filter:focus-visible, .gallery-photo:focus-visible, .gallery-lightbox button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+.site-header { background: var(--surface-glass); border-bottom-color: var(--border-subtle); }
+.service-card, .team-card, .contact-card, .gallery-placeholder, .gallery-photo {
+  transition: border-color var(--motion-standard) var(--ease-standard), box-shadow var(--motion-standard) var(--ease-standard), background-color var(--motion-standard) var(--ease-standard);
+}
+.gallery-filter { min-height: 44px; padding-inline: 16px; transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), transform var(--motion-instant) var(--ease-standard); }
+.gallery-lightbox__close, .gallery-lightbox__previous, .gallery-lightbox__next { width: 48px; height: 48px; }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover, .team-card:hover, .contact-card:hover { border-color: var(--border-strong); }
+  .gallery-photo:hover { box-shadow: 0 12px 32px oklch(24% .025 70 / .12); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header, .site-header--scrolled, .button, .text-link, .desktop-nav a, .gallery-photo__image, .whatsapp-float { transition-timing-function: var(--ease-standard); }
+  .gallery-lightbox { animation: lightbox-enter var(--motion-emphasis) var(--ease-emphasized) both; }
+  @keyframes lightbox-enter { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button:hover, .whatsapp-float:hover, .text-link:hover { transform: none; }
+  .gallery-photo__image { transform: none !important; }
+}
+@media (max-width: 620px) {
+  .gallery-lightbox__close, .gallery-lightbox__previous, .gallery-lightbox__next { width: 44px; height: 44px; }
+}

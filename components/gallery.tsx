@@ -57,7 +57,7 @@ export function Gallery({ items }: GalleryProps) {
 
   return (
     <div className="gallery-module">
-      <div className="gallery-filters" aria-label="Filtrar galeria">
+      <div className="gallery-filters" role="group" aria-label="Filtrar galeria por categoria">
         {categories.map((category) => (
           <button
             className={"gallery-filter" + (activeCategory === category ? " gallery-filter--active" : "")}
@@ -70,6 +70,8 @@ export function Gallery({ items }: GalleryProps) {
           </button>
         ))}
       </div>
+
+      <p className="gallery-results" aria-live="polite" aria-atomic="true">{photoItems.length} {photoItems.length === 1 ? "fotografia disponível" : "fotografias disponíveis"}</p>
 
       <div className="gallery-grid" aria-live="polite">
         {filteredItems.map((item, index) => (
