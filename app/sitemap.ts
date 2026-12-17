@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  // Sem domínio confirmado, não publicar URLs inventados no sitemap.
+  // O domínio público tem de ser configurado no ambiente de produção.
   if (!siteUrl) return [];
 
   return [
