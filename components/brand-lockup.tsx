@@ -17,17 +17,15 @@ export function BrandLockup({ variant = "header" }: BrandLockupProps) {
         <Image
           src={business.brand.logoSrc}
           alt={business.brand.logoAlt}
-          width={280}
-          height={104}
+          width={500}
+          height={500}
           priority={variant === "header"}
           className="brand-lockup__image"
         />
       ) : (
-        <span className="brand-lockup__text">
-          <span className="brand-lockup__name">Andreia Barroqueiro</span>
-          <span className="brand-lockup__descriptor">
-            Cabeleireiro <i aria-hidden="true">&</i> Estética
-          </span>
+        <span className="brand-lockup__pending" aria-label="Logótipo oficial por integrar">
+          <span aria-hidden="true" />
+          <span className="brand-lockup__pending-label">Identidade oficial</span>
         </span>
       )}
     </Link>

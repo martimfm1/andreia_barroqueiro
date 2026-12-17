@@ -76,10 +76,8 @@ export const business = {
     },
   },
   brand: {
-    // O logótipo original ainda não foi disponibilizado no repositório.
-    // Definir o caminho após adicionar o ficheiro oficial a public/brand/.
-    logoSrc: null as string | null,
-    logoAlt: "Andreia Barroqueiro — Cabeleireiro e Estética",
+    logoSrc: "/brand/logo.jpeg" as string | null,
+    logoAlt: "Logótipo oficial Andreia Barroqueiro — Cabeleireiro e Estética",
   },
   homepage: {
     hero: {
@@ -173,15 +171,15 @@ export const business = {
       title: "Cabeleireiro",
       professional: "Andreia Barroqueiro",
       instagramUrl: "https://www.instagram.com/abcabeleireiroestetica/",
-      description: "A área de cabeleireiro do salão, acompanhada por Andreia Barroqueiro.",
+      description: "Corte feminino, coloração, brushing, secagem, tranças e penteados, acompanhados por Andreia Barroqueiro.",
       visible: true,
       variant: "hair",
-      catalogConfirmed: false,
+      catalogConfirmed: true,
       items: [
-        { name: "Corte feminino", confirmed: false },
-        { name: "Coloração", confirmed: false },
-        { name: "Brushing e secagem", confirmed: false },
-        { name: "Tranças e penteados", confirmed: false },
+        { name: "Corte feminino", confirmed: true },
+        { name: "Coloração", confirmed: true },
+        { name: "Brushing e secagem", confirmed: true },
+        { name: "Tranças e penteados", confirmed: true },
       ],
     },
     {
@@ -193,10 +191,10 @@ export const business = {
       description: "Cuidados de unhas e pestanas acompanhados por Denise Oliveira.",
       visible: true,
       variant: "beauty",
-      catalogConfirmed: false,
+      catalogConfirmed: true,
       items: [
-        { name: "Serviços de unhas", confirmed: false },
-        { name: "Serviços de pestanas", confirmed: false },
+        { name: "Serviços de unhas", confirmed: true },
+        { name: "Serviços de pestanas", confirmed: true },
       ],
     },
   ] satisfies ServiceGroup[],
