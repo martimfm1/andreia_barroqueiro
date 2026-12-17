@@ -81,6 +81,7 @@ export default function HomePage() {
       <section className="intro-section section-shell" id="introducao">
         <div className="intro-section__mark">
           <span className="eyebrow"><span aria-hidden="true" /> UM ESPAÇO DEDICADO A TI</span>
+          <BrandMonogram className="brand-monogram" />
           <span className="intro-section__rule" />
           <span className="intro-section__small">Cuidado pessoal, sem pressa.</span>
         </div>
