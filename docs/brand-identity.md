@@ -2,22 +2,22 @@
 
 ## Direção de marca
 
-O sistema digital parte do logótipo oficial: monograma AB, assinatura manuscrita Andreia, apelido BARROQUEIRO, pincelada dourada, moldura retangular preta e descriptor do salão. O website não redesenha nem substitui estes elementos. O ficheiro original deve ser integrado como asset e usado em header/footer quando for disponibilizado.
+O sistema digital parte do logótipo oficial: monograma AB, assinatura manuscrita Andreia, apelido BARROQUEIRO, pincelada dourada, moldura retangular preta e descriptor do salão. O website não redesenha nem substitui estes elementos. O ficheiro original está integrado em `public/brand/logo.jpeg` e é usado no header, footer e hero sem alterar a arte.
 
 ## Paleta oficial
 
 | Token | HEX | Utilização |
 |---|---|---|
-| Principal | `#E3C26A` | Dourado de assinatura, pinceladas e detalhes |
-| Destaque | `#A971F2` | Foco e microestados muito pontuais |
-| Claro | `#CFB980` | Superfícies suaves e detalhes secundários |
-| Escuro | `#574A28` | Botões principais, estrutura e títulos selecionados |
-| Fundo | `#FFFBFA` | Fundo principal |
+| Dourado principal | `#D7B34B` | Tom médio da pincelada dourada, aproximado visualmente |
+| Dourado profundo | `#A77D2B` | Sombras da pincelada e microdestaques |
+| Dourado claro | `#EBD58B` | Partes luminosas da textura e superfícies suaves |
+| Tinta / estrutura | `#1D1A15` | Letras, moldura e botões principais |
+| Fundo | `#FFFEFC` | Fundo principal, próximo do papel do logótipo |
 | Branco | `#FFFFFF` | Cartões e superfícies |
-| Texto | `#24211D` | Texto principal |
-| Texto secundário | `#766F65` | Texto de apoio |
+| Texto | `#1D1A15` | Texto principal |
+| Texto secundário | `#70685B` | Texto de apoio |
 
-A paleta está centralizada em `app/globals.css` e espelhada em `lib/design-tokens.ts`. Distribuição orientadora: 55% superfícies claras, 25% família dourada, 15% estrutura/texto escuro e 5% acentos.
+A paleta foi ajustada por inspeção visual da imagem original: dourado médio aproximado `#D7B34B`, dourado claro `#EBD58B`, dourado profundo `#A77D2B` e tinta `#1D1A15`. Não há roxo no logótipo, por isso o acento violeta foi removido. Os HEX são aproximações de design e não uma amostragem pixel-perfect da fotografia JPEG. A paleta está centralizada em `app/globals.css` e espelhada em `lib/design-tokens.ts`. Distribuição orientadora: 55% superfícies claras, 25% família dourada, 15% estrutura/texto escuro e 5% acentos.
 
 ## Tipografia
 
