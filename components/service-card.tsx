@@ -74,7 +74,7 @@ export function ServiceCard({ group }: ServiceCardProps) {
           className="service-card__cta"
           message={getServiceMessage(group.title)}
         >
-          Consultar disponibilidade <ArrowUpRight size={16} aria-hidden="true" />
+          Consultar disponibilidade
         </WhatsAppLink>
       </footer>
     </article>
