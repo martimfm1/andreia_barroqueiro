@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "./globals.css";
+import "./hallmark-refinements.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
