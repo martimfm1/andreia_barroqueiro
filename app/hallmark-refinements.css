@@ -1,4 +1,5 @@
 /* Hallmark-inspired refinements: authentic work first, editorial framing, accessible interactions. */
+.hero-art { margin: 0; }
 .hero-art__frame--photo {
   position: relative;
   min-height: clamp(420px, 43vw, 590px);
