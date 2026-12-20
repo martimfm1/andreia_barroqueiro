@@ -91,14 +91,14 @@ export function SiteHeader() {
           <div className="full-nav__grain" aria-hidden="true" />
           <div className="full-nav__top">
             <BrandLockup />
-            <span className="full-nav__top-note">CABELEIREIRO & ESTÉTICA · CALDAS DE SÃO JORGE</span>
+            <span className="full-nav__top-note">Cabeleireiro e estética, Caldas de São Jorge</span>
             <button ref={menuCloseRef} className="full-nav__close" type="button" onClick={closeMenu} aria-label="Fechar menu">
               <span>Fechar</span><X size={20} strokeWidth={1.5} />
             </button>
           </div>
           <div className="full-nav__layout">
             <div className="full-nav__main">
-              <span className="full-nav__eyebrow"><i /> EXPLORA O NOSSO ESPAÇO</span>
+              <span className="full-nav__eyebrow"><i /> Explora o nosso espaço</span>
               <nav className="full-nav__links" aria-label="Navegação principal">
                 {navigation.map((item, index) => (
                   <a className="full-nav__link" href={item.href} key={item.href} onClick={closeMenu}
@@ -113,7 +113,7 @@ export function SiteHeader() {
             </div>
             <aside className="full-nav__aside">
               <div className="full-nav__monogram" aria-hidden="true">AB</div>
-              <span className="full-nav__aside-kicker">UM MOMENTO SÓ TEU</span>
+              <span className="full-nav__aside-kicker">Um momento só teu</span>
               <p>Há espaço para cuidar de ti.</p>
               <WhatsAppLink className="full-nav__booking" onClick={closeMenu} showArrow={false}>
                 Marcar uma visita <ArrowDownRight size={18} strokeWidth={1.5} />
@@ -122,12 +122,12 @@ export function SiteHeader() {
                 <a href={business.socials.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={closeMenu}>
                   <Instagram size={17} strokeWidth={1.5} /> Instagram
                 </a>
-                <span>CALDAS DE SÃO JORGE · PORTUGAL</span>
+                <span>Caldas de São Jorge, Portugal</span>
               </div>
             </aside>
           </div>
           <div className="full-nav__footer">
-            <span>ANDREIA BARROQUEIRO</span><span>BELEZA COM INTENÇÃO</span><span>© {new Date().getFullYear()}</span>
+            <span>Andreia Barroqueiro</span><span>Beleza com intenção</span><span>© {new Date().getFullYear()}</span>
           </div>
         </div>
       ) : null}
