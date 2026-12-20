@@ -87,7 +87,7 @@ export const business = {
       note: "Um momento de cuidado, pensado para ti.",
       artTop: "Beleza, cuidado e detalhe",
       artPhrase: "O teu momento começa aqui.",
-      artBottom: "CALDAS DE SÃO JORGE",
+      artBottom: "Caldas de São Jorge",
       artCaption: "Uma pausa para ti",
     },
     introduction: {
