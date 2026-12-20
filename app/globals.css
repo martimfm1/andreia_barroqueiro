@@ -215,7 +215,7 @@ button { font: inherit; }
 .site-header {
   position: sticky; top: 0; z-index: 50; width: 100%;
   border-bottom: 1px solid transparent; background: var(--palette-066);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+   
   transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
 }
 .site-header--scrolled { border-color: var(--line); box-shadow: 0 8px 26px var(--palette-093); }
@@ -420,7 +420,7 @@ button { font: inherit; }
 .whatsapp-float {
   position: fixed; right: 24px; bottom: 23px; z-index: 40;
   display: inline-flex; min-height: 52px; align-items: center; justify-content: center;
-  gap: 8px; padding: 0 16px; border: 1px solid var(--palette-075);
+  gap: 8px; padding: 0 16px; 
   border-radius: 999px; background: var(--gold-dark);
   box-shadow: 0 9px 28px var(--palette-096); color: var(--white);
   font-size: 11px; font-weight: 600;
@@ -749,7 +749,7 @@ button { font: inherit; }
 }
 
 
-/* Andreia Barroqueiro — official identity system */
+/* Andreia Barroqueiro official identity system */
 :root {
   --brand-primary: #D7B34B;
   --brand-highlight: #A77D2B;
@@ -893,7 +893,7 @@ html, body { background: var(--brand-paper); color: var(--brand-ink); }
 .site-footer__column > a:hover, .site-footer__bottom a:hover { color: var(--brand-dark); }
 .site-footer__bottom { border-top-color: var(--brand-line); color: var(--brand-muted); }
 .footer-credit { color: var(--brand-dark); }
-.whatsapp-float { border-color: var(--palette-077); border-radius: 2px; background: var(--brand-dark); box-shadow: 0 8px 26px var(--palette-095); }
+.whatsapp-float {  border-radius: 2px; background: var(--brand-dark); box-shadow: 0 8px 26px var(--palette-095); }
 .whatsapp-float:hover { background: var(--palette-004); }
 
 /* Purple is reserved for a few interaction states; never use it for large surfaces. */
@@ -943,7 +943,7 @@ a:focus-visible, button:focus-visible { outline-offset: 3px; }
 .brand-monogram .monogram-b { fill:var(--brand-gold-deep); }
 
 
-/* Motion system — short, purposeful and fully interruptible. */
+/* Motion system: short, purposeful and fully interruptible. */
 :root {
   --motion-quick: 140ms;
   --motion-base: 220ms;
