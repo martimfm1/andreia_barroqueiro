@@ -41,7 +41,7 @@ export type GalleryItem = {
 
 export const business = {
   name: "Andreia Barroqueiro",
-  fullName: "Andreia Barroqueiro — Cabeleireiro e Estética",
+  fullName: "Andreia Barroqueiro, Cabeleireiro e Estética",
   category: "Cabeleireiro e Estética",
   tagline: "A beleza tem a tua assinatura.",
   description:
@@ -77,7 +77,7 @@ export const business = {
   },
   brand: {
     logoSrc: "/brand/IMG_2678.png" as string | null,
-    logoAlt: "Logótipo oficial Andreia Barroqueiro — Cabeleireiro e Estética",
+    logoAlt: "Logótipo oficial de Andreia Barroqueiro, Cabeleireiro e Estética",
   },
   homepage: {
     hero: {
@@ -85,9 +85,9 @@ export const business = {
       titleStart: "A beleza tem a",
       titleEmphasis: "tua assinatura.",
       note: "Um momento de cuidado, pensado para ti.",
-      artTop: "BELEZA · CUIDADO · DETALHE",
+      artTop: "Beleza, cuidado e detalhe",
       artPhrase: "O teu momento começa aqui.",
-      artBottom: "CALDAS DE SÃO JORGE",
+      artBottom: "Caldas de São Jorge",
       artCaption: "Uma pausa para ti",
     },
     introduction: {
@@ -150,7 +150,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Andreia Barroqueiro",
-      visualLabel: "CABELO",
+      visualLabel: "Cabelo",
     },
     {
       name: "Denise Oliveira",
@@ -161,7 +161,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Denise Oliveira",
-      visualLabel: "NAILS & LASHES",
+      visualLabel: "Unhas e pestanas",
     },
   ] satisfies TeamMember[],
   serviceGroups: [

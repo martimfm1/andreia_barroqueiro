@@ -146,7 +146,7 @@ export function Gallery({ items }: GalleryProps) {
                 <h3>{item.title}</h3>
                 <p>{item.caption}</p>
               </div>
-              <span className="gallery-placeholder__status">PORTFÓLIO EM PREPARAÇÃO</span>
+              <span className="gallery-placeholder__status">Portefólio em preparação</span>
             </div>
           )
         ))}
