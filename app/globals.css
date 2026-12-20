@@ -304,7 +304,7 @@ button { font: inherit; }
 .intro-section__content .text-link { margin-top: 28px; }
 
 /* Services */
-.services-section { padding-top: 112px; padding-bottom: 116px; background: var(--palette-018); }
+.services-section { padding-top: 112px; padding-bottom: 116px; }
 .section-topline { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 48px; }
 .section-side-note { padding-bottom: 8px; color: var(--muted); font-size: 12px; letter-spacing: normal; white-space: nowrap; }
 .services-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
@@ -852,7 +852,7 @@ html, body { background: var(--brand-paper); color: var(--brand-ink); }
 
 /* Light, spacious section rhythm; gold is an accent, never a full-page fill. */
 .intro-section { border-top-color: var(--brand-line); }
-.services-section { background: var(--palette-022); }
+
 .service-card { border-color: var(--brand-line); background: var(--palette-089); }
 .service-card--beauty { background: var(--palette-014); }
 .service-card__topline, .service-card__index { color: var(--brand-dark); }
