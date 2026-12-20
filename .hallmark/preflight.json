@@ -1,0 +1,16 @@
+{
+  "scanned": "2026-12-20",
+  "findings": {
+    "fonts": "Cormorant Garamond and DM Sans via next/font/google (app/layout.tsx:2,9,17).",
+    "palette": "Custom brand gold, paper, ink, and muted tokens in app/globals.css:4-19.",
+    "motion": "Custom CSS motion tokens and reduced-motion handling in app/globals.css:837-842, 888-899.",
+    "spacing": "Fluid page-gutter and capped content-width tokens in app/globals.css:17-18; no shared --space-* scale.",
+    "framework": "Next.js 16 App Router with React 19 (package.json:16-17; app/ route files)."
+  },
+  "preserve": [
+    "Andreia Barroqueiro brand identity, logo, and supplied salon photography.",
+    "Cormorant Garamond and DM Sans typography and the custom gold, cream, and ink palette.",
+    "Existing Portuguese copy, service details, contact destinations, and page wiring."
+  ],
+  "introduce": []
+}
