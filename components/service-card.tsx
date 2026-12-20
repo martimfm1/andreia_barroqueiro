@@ -13,7 +13,7 @@ export function ServiceCard({ group }: ServiceCardProps) {
   return (
     <article className={"service-card service-card--" + group.variant}>
       <div className="service-card__topline">
-        <span>{group.number} / ESPECIALIDADE</span>
+        <span>{group.number} / Especialidade</span>
         <Icon size={21} strokeWidth={1.35} aria-hidden="true" />
       </div>
       <h3>{group.title}</h3>
