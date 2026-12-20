@@ -22,7 +22,7 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const siteName = "Andreia Barroqueiro — Cabeleireiro e Estética";
+const siteName = "Andreia Barroqueiro, Cabeleireiro e Estética";
 const defaultDescription =
   "Cabeleireiro e estética em Caldas de São Jorge, Santa Maria da Feira. Conhece os serviços de cabelo, unhas e pestanas de Andreia Barroqueiro e contacta para marcações.";
 
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Andreia Barroqueiro — Cabeleireiro e Estética em Caldas de São Jorge",
+        alt: "Andreia Barroqueiro, Cabeleireiro e Estética em Caldas de São Jorge",
       },
     ],
   },
