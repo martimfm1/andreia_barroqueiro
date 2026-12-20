@@ -34,11 +34,7 @@ export default function HomePage() {
 
       <section className="hero section-shell" id="inicio">
         <div className="hero__copy">
-          <div className="eyebrow hero__eyebrow">
-            <span aria-hidden="true" />
-            {content.hero.location}
-          </div>
-          <h1>{content.hero.titleStart} <em>{content.hero.titleEmphasis}</em></h1>
+          <h1>{content.hero.titleStart} {content.hero.titleEmphasis}</h1>
           <p className="hero__description">{business.description}</p>
           <div className="hero__actions">
             <WhatsAppLink className="button button--dark">Marcar agora</WhatsAppLink>
@@ -46,10 +42,6 @@ export default function HomePage() {
               Descobrir serviços
               <ArrowDown size={16} strokeWidth={1.7} aria-hidden="true" />
             </a>
-          </div>
-          <div className="hero__footnote">
-            <span className="hero__footnote-line" />
-            <span>{content.hero.note}</span>
           </div>
         </div>
 
@@ -63,14 +55,14 @@ export default function HomePage() {
               sizes="(max-width: 620px) 90vw, (max-width: 1100px) 44vw, 540px"
               className="hero-art__photo"
             />
-            <span className="hero-art__photo-kicker">TRABALHOS REAIS · CABELEIREIRO</span>
+            <span className="hero-art__photo-kicker">Trabalhos reais de cabeleireiro</span>
             <div className="hero-art__photo-caption">
               <span>{content.hero.artBottom}</span>
               <strong>{content.hero.artPhrase}</strong>
             </div>
           </div>
           <figcaption className="hero-art__caption">
-            <span>01 — PORTFÓLIO</span>
+            <span>{content.hero.location}</span>
             <span>{content.hero.artCaption}</span>
           </figcaption>
         </figure>
@@ -106,9 +98,9 @@ export default function HomePage() {
             eyebrow={content.services.eyebrow}
             title={content.services.title}
             description={content.services.description}
-            number="01 — 02"
+            number="01 · 02"
           />
-          <span className="section-side-note">SERVIÇOS & ESPECIALIDADES</span>
+          <span className="section-side-note">Serviços e especialidades</span>
         </div>
         <div className="services-grid">
           {business.serviceGroups.filter((group) => group.visible).map((group) => (
@@ -185,17 +177,23 @@ export default function HomePage() {
         <div className="experience-section__frame">
           <div className="experience-section__copy">
             <span className="eyebrow"><span aria-hidden="true" /> {content.experience.eyebrow}</span>
-            <h2>{content.experience.titleStart} <em>{content.experience.titleEmphasis}</em> {content.experience.titleEnd}</h2>
+            <h2>{content.experience.titleStart} {content.experience.titleEmphasis} {content.experience.titleEnd}</h2>
             <p>{content.experience.description}</p>
             <WhatsAppLink className="text-link" showArrow={false}>
               {content.experience.link} <ArrowUpRight size={17} aria-hidden="true" />
             </WhatsAppLink>
           </div>
           <div className="experience-section__ornament" aria-hidden="true">
+            <Image
+              src="/images/unhas.jpg"
+              alt="Trabalho de unhas realizado no salão."
+              fill
+              sizes="(max-width: 620px) 90vw, 35vw"
+              className="experience-section__photo"
+            />
             <span className="experience-section__circle" />
-            <span className="experience-section__stroke" />
             <span className="experience-section__word">cuidado</span>
-            <span className="experience-section__small">BELEZA COM INTENÇÃO</span>
+            <span className="experience-section__small">Beleza com intenção</span>
           </div>
         </div>
       </section>
@@ -214,7 +212,6 @@ export default function HomePage() {
 
         <div className="contact-grid">
           <div className="contact-card contact-card--address">
-            <span className="contact-card__index">01 / LOCALIZAÇÃO</span>
             <MapPin size={22} strokeWidth={1.4} aria-hidden="true" />
             <h3>{content.contact.locationTitle}</h3>
             <p>
@@ -228,7 +225,6 @@ export default function HomePage() {
           </div>
 
           <div className="contact-card">
-            <span className="contact-card__index">02 / CONTACTO</span>
             <Phone size={22} strokeWidth={1.4} aria-hidden="true" />
             <h3>{content.contact.phoneTitle}</h3>
             <a href={business.phoneHref} className="contact-card__phone">{business.phoneDisplay}</a>
@@ -238,7 +234,6 @@ export default function HomePage() {
           </div>
 
           <div className="contact-card">
-            <span className="contact-card__index">03 / REDES SOCIAIS</span>
             <Instagram size={22} strokeWidth={1.4} aria-hidden="true" />
             <h3>{content.contact.socialsTitle}</h3>
             <a href={business.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="contact-card__social">
@@ -254,7 +249,7 @@ export default function HomePage() {
       <section className="closing-section section-shell">
         <div className="closing-section__inner">
           <span className="eyebrow"><span aria-hidden="true" /> {content.closing.eyebrow}</span>
-          <h2>{content.closing.titleStart}<br /><em>{content.closing.titleEmphasis}</em></h2>
+          <h2>{content.closing.titleStart}<br />{content.closing.titleEmphasis}</h2>
           <p>{content.closing.description}</p>
           <div className="closing-section__actions">
             <WhatsAppLink className="button button--light">WhatsApp</WhatsAppLink>
