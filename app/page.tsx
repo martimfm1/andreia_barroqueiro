@@ -53,24 +53,27 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hero-art" role="img" aria-label="Composição gráfica da identidade do salão">
-          <div className="hero-art__frame">
-            <div className="hero-art__wash" />
-            <div className="hero-art__content">
-              <span className="hero-art__top">{content.hero.artTop}</span>
-              {business.brand.logoSrc ? (
-                <Image src={business.brand.logoSrc} alt={business.brand.logoAlt} width={500} height={500} priority className="hero-art__logo" />
-              ) : <BrandMonogram className="hero-art__monogram" />}
-              <p>{content.hero.artPhrase}</p>
-              <span className="hero-art__bottom">{content.hero.artBottom}</span>
+        <figure className="hero-art">
+          <div className="hero-art__frame hero-art__frame--photo">
+            <Image
+              src="/images/cabelo.jpg"
+              alt="Trabalho real de cabeleireiro com cabelo loiro ondulado, realizado no salão."
+              fill
+              priority
+              sizes="(max-width: 620px) 90vw, (max-width: 1100px) 44vw, 540px"
+              className="hero-art__photo"
+            />
+            <span className="hero-art__photo-kicker">TRABALHOS REAIS · CABELEIREIRO</span>
+            <div className="hero-art__photo-caption">
+              <span>{content.hero.artBottom}</span>
+              <strong>{content.hero.artPhrase}</strong>
             </div>
-            <span className="hero-art__side-note">ANDREIA BARROQUEIRO</span>
           </div>
-          <div className="hero-art__caption">
-            <span>01 — IDENTIDADE</span>
+          <figcaption className="hero-art__caption">
+            <span>01 — PORTFÓLIO</span>
             <span>{content.hero.artCaption}</span>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
 
         <a className="hero__scroll" href="#introducao" aria-label="Descer para a introdução">
           <span>Desliza para descobrir</span>
@@ -125,7 +128,7 @@ export default function HomePage() {
         <div className="team-grid">
           {business.team.filter((member) => member.visible).map((member, index) => (
             <article className="team-card" key={member.name}>
-              <div className="team-card__visual">
+              <div className={"team-card__visual" + (member.photoSrc ? " team-card__visual--photo" : " team-card__visual--identity")}>
                 {member.photoSrc ? (
                   <Image
                     src={member.photoSrc}
@@ -137,10 +140,9 @@ export default function HomePage() {
                 ) : (
                   <>
                     <span className="team-card__number">0{index + 1}</span>
-                    <span className="team-card__visual-text">
-                      {member.visualLabel}
-                    </span>
-                    <span className="team-card__visual-caption">Fotografia oficial a adicionar</span>
+                    <BrandMonogram className="team-card__monogram" />
+                    <span className="team-card__visual-text">{member.visualLabel}</span>
+                    <span className="team-card__visual-caption">Conhece o nosso trabalho</span>
                   </>
                 )}
               </div>
