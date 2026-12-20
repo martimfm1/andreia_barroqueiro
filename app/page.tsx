@@ -113,7 +113,7 @@ export default function HomePage() {
             <p>Não sabes qual a melhor opção? Envia-nos uma mensagem e esclarece as tuas dúvidas antes de marcar.</p>
           </div>
           <WhatsAppLink className="button button--outline">
-            Falar pelo WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
+            Falar pelo WhatsApp
           </WhatsAppLink>
         </div>
       </section>
