@@ -41,7 +41,7 @@ export type GalleryItem = {
 
 export const business = {
   name: "Andreia Barroqueiro",
-  fullName: "Andreia Barroqueiro — Cabeleireiro e Estética",
+  fullName: "Andreia Barroqueiro, Cabeleireiro e Estética",
   category: "Cabeleireiro e Estética",
   tagline: "A beleza tem a tua assinatura.",
   description:
@@ -85,7 +85,7 @@ export const business = {
       titleStart: "A beleza tem a",
       titleEmphasis: "tua assinatura.",
       note: "Um momento de cuidado, pensado para ti.",
-      artTop: "BELEZA · CUIDADO · DETALHE",
+      artTop: "Beleza, cuidado e detalhe",
       artPhrase: "O teu momento começa aqui.",
       artBottom: "CALDAS DE SÃO JORGE",
       artCaption: "Uma pausa para ti",
@@ -150,7 +150,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Andreia Barroqueiro",
-      visualLabel: "CABELO",
+      visualLabel: "Cabelo",
     },
     {
       name: "Denise Oliveira",
@@ -161,7 +161,7 @@ export const business = {
       visible: true,
       photoSrc: null,
       photoAlt: "Fotografia de Denise Oliveira",
-      visualLabel: "NAILS & LASHES",
+      visualLabel: "Unhas e pestanas",
     },
   ] satisfies TeamMember[],
   serviceGroups: [
