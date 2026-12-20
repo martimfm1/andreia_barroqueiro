@@ -1557,3 +1557,11 @@ p { text-wrap: pretty; }
     background-color: var(--palette-012);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card__icon,
+  .service-card:hover .service-card__icon {
+    transition: none !important;
+    transform: none !important;
+  }
+}
