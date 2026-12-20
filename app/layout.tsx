@@ -22,12 +22,14 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const metadataBase =
+  siteUrl || (process.env.NODE_ENV === "development" ? "http://localhost:3000" : undefined);
 const siteName = "Andreia Barroqueiro — Cabeleireiro e Estética";
 const defaultDescription =
   "Cabeleireiro e estética em Caldas de São Jorge, Santa Maria da Feira. Conhece os serviços de cabelo, unhas e pestanas de Andreia Barroqueiro e contacta para marcações.";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  ...(metadataBase ? { metadataBase: new URL(metadataBase) } : {}),
   title: {
     default: "Cabeleireiro e Estética em Caldas de São Jorge | Andreia Barroqueiro",
     template: "%s | Andreia Barroqueiro",
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     url: siteUrl || undefined,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/brand/og-image.png",
         width: 1200,
         height: 630,
         alt: "Andreia Barroqueiro — Cabeleireiro e Estética em Caldas de São Jorge",
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cabeleireiro e Estética em Caldas de São Jorge | Andreia Barroqueiro",
     description: defaultDescription,
-    images: ["/twitter-image"],
+    images: ["/brand/og-image.png"],
   },
   icons: {
     icon: [{ url: "/brand/IMG_2678.png", type: "image/png" }],

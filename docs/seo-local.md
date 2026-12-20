@@ -3,7 +3,8 @@
 ## Implementado no projeto
 - Metadados em pt-PT com título e descrição orientados a cabeleireiro/estética em Caldas de São Jorge e Santa Maria da Feira.
 - Canonical da homepage quando `NEXT_PUBLIC_SITE_URL` está configurado.
-- Open Graph e Twitter Cards com imagens sociais próprias (1200×630).
+- `metadataBase` usa `http://localhost:3000` apenas em desenvolvimento quando o domínio não está configurado; em produção, definir o domínio público real.
+- Open Graph e Twitter Cards usam `public/brand/og-image.png` (1200×630).
 - Diretivas de indexação e pré-visualização de imagens grandes para Googlebot.
 - Dados estruturados Schema.org `HairSalon` com telefone, morada, mapa, Instagram oficial, área servida e especialidades conhecidas.
 - Sitemap XML com URLs absolutas e robots.txt que referencia o sitemap.
