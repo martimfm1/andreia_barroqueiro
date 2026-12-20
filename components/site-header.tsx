@@ -19,7 +19,6 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
-  const menuCloseRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 18);
@@ -32,7 +31,7 @@ export function SiteHeader() {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    menuCloseRef.current?.focus();
+    menuToggleRef.current?.focus();
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -40,11 +39,16 @@ export function SiteHeader() {
       }
       if (event.key !== "Tab") return;
       const dialog = document.getElementById("fullscreen-navigation");
-      const focusable = dialog?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      if (!focusable?.length) return;
+      const focusable = [
+        menuToggleRef.current,
+        ...(dialog
+          ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          : []),
+      ].filter((element): element is HTMLElement => element !== null);
+      if (focusable.length < 2) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+      if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -81,7 +85,18 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((current) => !current)}
           >
             <span className="menu-toggle__label">{menuOpen ? "Fechar" : "Menu"}</span>
-            {menuOpen ? <X size={19} strokeWidth={1.5} /> : <Menu size={19} strokeWidth={1.5} />}
+            <span className="menu-toggle__icon" aria-hidden="true">
+              <Menu
+                className={"menu-toggle__glyph" + (menuOpen ? "" : " menu-toggle__glyph--visible")}
+                size={19}
+                strokeWidth={1.5}
+              />
+              <X
+                className={"menu-toggle__glyph" + (menuOpen ? " menu-toggle__glyph--visible" : "")}
+                size={19}
+                strokeWidth={1.5}
+              />
+            </span>
           </button>
         </div>
       </div>
@@ -92,9 +107,6 @@ export function SiteHeader() {
           <div className="full-nav__top">
             <BrandLockup />
             <span className="full-nav__top-note">Cabeleireiro e estética, Caldas de São Jorge</span>
-            <button ref={menuCloseRef} className="full-nav__close" type="button" onClick={closeMenu} aria-label="Fechar menu">
-              <span>Fechar</span><X size={20} strokeWidth={1.5} />
-            </button>
           </div>
           <div className="full-nav__layout">
             <div className="full-nav__main">
