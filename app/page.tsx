@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <section className="intro-section section-shell" id="introducao">
         <div className="intro-section__mark">
-          <span className="eyebrow"><span aria-hidden="true" /> UM ESPAÇO DEDICADO A TI</span>
+          <span className="eyebrow"><span aria-hidden="true" /> Um espaço dedicado a ti</span>
           <BrandMonogram className="brand-monogram" />
           <span className="intro-section__rule" />
           <span className="intro-section__small">Cuidado pessoal, sem pressa.</span>
@@ -168,7 +168,7 @@ export default function HomePage() {
             title={content.gallery.title}
             description={content.gallery.description}
           />
-          <span className="section-side-note">GALERIA</span>
+          <span className="section-side-note" >Galeria</span>
         </div>
         <Gallery items={business.gallery} />
       </section>
@@ -259,7 +259,7 @@ export default function HomePage() {
           </div>
           <div className="closing-section__signature">
             <BrandLockup variant="footer" />
-            <span>CALDAS DE SÃO JORGE · PORTUGAL</span>
+            <span>Caldas de São Jorge, Portugal</span>
           </div>
         </div>
       </section>
