@@ -55,7 +55,6 @@ export default function HomePage() {
               sizes="(max-width: 620px) 90vw, (max-width: 1100px) 44vw, 540px"
               className="hero-art__photo"
             />
-            <span className="hero-art__photo-kicker">Trabalhos reais de cabeleireiro</span>
             <div className="hero-art__photo-caption">
               <span>{content.hero.artBottom}</span>
               <strong>{content.hero.artPhrase}</strong>
