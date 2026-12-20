@@ -797,7 +797,7 @@ html, body { background: var(--brand-paper); color: var(--brand-ink); }
 .brand-lockup--footer .brand-lockup__pending { border-color: var(--palette-108); color: var(--brand-muted); }
 
 /* Quiet editorial header and brand-first navigation. */
-.site-header { background: var(--palette-067); border-bottom-color: var(--brand-line); }
+.site-header { background: var(--brand-paper); border-bottom-color: var(--brand-line); }
 .site-header--scrolled { box-shadow: 0 7px 24px var(--palette-094); }
 .desktop-nav a::after { background: var(--brand-dark); }
 .menu-toggle { border-color: var(--brand-line-strong); }
