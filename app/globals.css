@@ -1244,7 +1244,7 @@ p { text-wrap: pretty; }
   position: fixed;
   z-index: 120;
   top: calc((max(var(--header-height), 76px) - 44px) / 2);
-  right: max(var(--page-gutter), calc((100vw - 1520px) / 2 + var(--page-gutter)));
+  right: max(var(--page-gutter), calc((100vw - 1520px) / 2));
 }
 .full-nav {
   padding-top: max(0px, calc((max(var(--header-height), 76px) - 76px) / 2));
@@ -1543,4 +1543,17 @@ p { text-wrap: pretty; }
   .menu-toggle__glyph { transition: none !important; }
   .service-card:hover { background: var(--palette-089); }
   .service-card--beauty:hover { background: var(--palette-014); }
+}
+
+.full-nav { padding-inline: max(var(--page-gutter), calc((100vw - 1520px) / 2)); }
+.service-card__icon {
+  transition:
+    transform var(--motion-base) var(--ease-out-brand),
+    background-color var(--motion-base) var(--ease-out-brand);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-card__icon {
+    transform: rotate(-5deg);
+    background-color: var(--palette-012);
+  }
 }
