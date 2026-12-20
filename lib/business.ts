@@ -154,7 +154,7 @@ export const business = {
     },
     {
       name: "Denise Oliveira",
-      role: "Nails & Lashes",
+      role: "Unhas e pestanas",
       description: "Profissional parceira associada às áreas de unhas e pestanas.",
       instagram: "@deniseolinailslashes",
       instagramUrl: "https://www.instagram.com/deniseolinailslashes/",
