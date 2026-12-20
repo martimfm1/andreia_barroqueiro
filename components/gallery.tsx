@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryItem } from "@/lib/business";
 
 type GalleryProps = {
@@ -17,32 +17,76 @@ export function Gallery({ items }: GalleryProps) {
   );
   const [activeCategory, setActiveCategory] = useState("Todas");
   const [activeId, setActiveId] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  const filteredItems = visibleItems.filter(
-    (item) => activeCategory === "Todas" || item.category === activeCategory
+  const filteredItems = useMemo(
+    () => visibleItems.filter((item) => activeCategory === "Todas" || item.category === activeCategory),
+    [visibleItems, activeCategory]
   );
-  const photoItems = filteredItems.filter((item) => item.imageSrc);
+  const photoItems = useMemo(() => filteredItems.filter((item) => item.imageSrc), [filteredItems]);
   const activeIndex = photoItems.findIndex((item) => item.id === activeId);
   const activeItem = activeIndex >= 0 ? photoItems[activeIndex] : null;
 
   useEffect(() => {
     if (!activeItem) return;
 
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveId(null);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setActiveId(null);
+        return;
+      }
+
       if (event.key === "ArrowLeft" && photoItems.length > 1) {
+        event.preventDefault();
         const previous = (activeIndex - 1 + photoItems.length) % photoItems.length;
         setActiveId(photoItems[previous].id);
+        return;
       }
+
       if (event.key === "ArrowRight" && photoItems.length > 1) {
+        event.preventDefault();
         const next = (activeIndex + 1) % photoItems.length;
         setActiveId(photoItems[next].id);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const dialog = document.getElementById("gallery-lightbox");
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeItem, activeIndex, photoItems]);
+
+  useEffect(() => {
+    if (activeItem) return;
+    openerRef.current?.focus();
+    openerRef.current = null;
+  }, [activeItem]);
+
+  const openPhoto = (item: GalleryItem, trigger: HTMLButtonElement) => {
+    openerRef.current = trigger;
+    setActiveId(item.id);
+  };
 
   const changeCategory = (category: string) => {
     setActiveCategory(category);
@@ -71,17 +115,20 @@ export function Gallery({ items }: GalleryProps) {
         ))}
       </div>
 
-      <p className="gallery-results" aria-live="polite" aria-atomic="true">{photoItems.length} {photoItems.length === 1 ? "fotografia disponível" : "fotografias disponíveis"}</p>
+      <p className="gallery-results" aria-live="polite" aria-atomic="true">
+        {photoItems.length} {photoItems.length === 1 ? "fotografia disponível" : "fotografias disponíveis"}
+      </p>
 
-      <div className="gallery-grid" aria-live="polite">
+      <div className="gallery-grid">
         {filteredItems.map((item, index) => (
           item.imageSrc ? (
             <button
               className="gallery-photo"
               type="button"
               key={item.id}
-              onClick={() => setActiveId(item.id)}
+              onClick={(event) => openPhoto(item, event.currentTarget)}
               aria-label={"Ver fotografia: " + item.title}
+              aria-haspopup="dialog"
             >
               <Image
                 src={item.imageSrc}
@@ -96,7 +143,6 @@ export function Gallery({ items }: GalleryProps) {
             <div className={"gallery-placeholder gallery-placeholder--" + ((index % 2) + 1)} key={item.id}>
               <span className="gallery-placeholder__number">{item.number}</span>
               <div className="gallery-placeholder__center">
-                <Sparkles size={22} strokeWidth={1.2} aria-hidden="true" />
                 <h3>{item.title}</h3>
                 <p>{item.caption}</p>
               </div>
@@ -111,8 +157,15 @@ export function Gallery({ items }: GalleryProps) {
       ) : null}
 
       {activeItem ? (
-        <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={"Fotografia: " + activeItem.title}>
+        <div
+          className="gallery-lightbox"
+          id="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={"Fotografia: " + activeItem.title}
+        >
           <button
+            ref={closeButtonRef}
             className="gallery-lightbox__close"
             type="button"
             onClick={() => setActiveId(null)}
