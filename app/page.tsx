@@ -92,19 +92,29 @@ export default function HomePage() {
       </section>
 
       <section className="services-section section-shell section-shell--wide" id="servicos">
-        <div className="section-topline">
+        <div className="services-section__heading">
           <SectionHeading
             eyebrow={content.services.eyebrow}
             title={content.services.title}
             description={content.services.description}
-            number="01 · 02"
+            number="02 ÁREAS"
           />
-          <span className="section-side-note">Serviços e especialidades</span>
         </div>
+
         <div className="services-grid">
           {business.serviceGroups.filter((group) => group.visible).map((group) => (
             <ServiceCard group={group} key={group.id} />
           ))}
+        </div>
+
+        <div className="services-help">
+          <div className="services-help__copy">
+            <span className="services-help__eyebrow">Precisas de ajuda?</span>
+            <p>Não sabes qual a melhor opção? Envia-nos uma mensagem e esclarece as tuas dúvidas antes de marcar.</p>
+          </div>
+          <WhatsAppLink className="button button--outline">
+            Falar pelo WhatsApp
+          </WhatsAppLink>
         </div>
       </section>
 

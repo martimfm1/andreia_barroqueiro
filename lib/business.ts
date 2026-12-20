@@ -98,10 +98,10 @@ export const business = {
       link: "Conhece a equipa",
     },
     services: {
-      eyebrow: "O que fazemos",
-      title: "Cuidado em cada detalhe.",
-      description: "Duas áreas de especialidade, um mesmo cuidado com cada pessoa.",
-      note: "A lista detalhada de serviços encontra-se em validação. Fala connosco para confirmar o catálogo atualizado.",
+      eyebrow: "Encontra o teu serviço",
+      title: "Escolhe a área que procuras.",
+      description: "Explora os serviços de cabeleireiro e de unhas e pestanas. Em cada área encontras as opções disponíveis e a profissional responsável.",
+      note: "Fala connosco para esclarecer dúvidas e consultar disponibilidade.",
     },
     team: {
       eyebrow: "Quem cuida de ti",
@@ -154,7 +154,7 @@ export const business = {
     },
     {
       name: "Denise Oliveira",
-      role: "Nails & Lashes",
+      role: "Unhas e pestanas",
       description: "Profissional parceira associada às áreas de unhas e pestanas.",
       instagram: "@deniseolinailslashes",
       instagramUrl: "https://www.instagram.com/deniseolinailslashes/",
@@ -185,7 +185,7 @@ export const business = {
     {
       id: "nails-lashes",
       number: "02",
-      title: "Nails & Lashes",
+      title: "Unhas e pestanas",
       professional: "Denise Oliveira",
       instagramUrl: "https://www.instagram.com/deniseolinailslashes/",
       description: "Cuidados de unhas e pestanas acompanhados por Denise Oliveira.",
